@@ -1,0 +1,35 @@
+//-----------------------------------------------------------------------------
+//	discord_rpc_include.vpc
+//
+//	Discord RPC include and static library configuration (Client-side).
+//-----------------------------------------------------------------------------
+
+$MacroRequired "SRCDIR"
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories	"$BASE;$SRCDIR\thirdparty\discord-rpc\include"
+	}
+
+	$Linker
+	{
+		$AdditionalDependencies			"$BASE psapi.lib" [$WINDOWS]
+	}
+}
+
+$Project
+{
+	$Folder "Link Libraries"
+	{
+		$File "$SRCDIR\thirdparty\discord-rpc\lib\win64\release\discord-rpc.lib" [$WIN64]
+		{
+			$Configuration "Debug"		{ $ExcludedFromBuild "Yes" }
+		}
+		$File "$SRCDIR\thirdparty\discord-rpc\lib\win64\debug\discord-rpc.lib" [$WIN64]
+		{
+			$Configuration "Release"	{ $ExcludedFromBuild "Yes" }
+		}
+	}
+}

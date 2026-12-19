@@ -1,0 +1,87 @@
+//-----------------------------------------------------------------------------
+//	minhook_include.vpc
+//
+//	MinHook include and C source configuration for DX9 hooking.
+//-----------------------------------------------------------------------------
+
+$MacroRequired "SRCDIR"
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories	"$BASE;$SRCDIR\thirdparty\minhook\minhook-1.3.4\include"
+	}
+}
+
+$Project
+{
+	$Folder "Source Files"
+	{
+		$Folder "ThirdParty_MinHook"
+		{
+			$File "$SRCDIR\thirdparty\minhook\minhook-1.3.4\include\MinHook.h"
+
+			$File "$SRCDIR\thirdparty\minhook\minhook-1.3.4\src\buffer.c"
+			{
+				$Configuration
+				{
+					$Compiler
+					{
+						$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+						$CompileAs						"Compile as C Code (/TC)"
+						$TreatWarningsAsErrors			"No"
+					}
+				}
+			}
+			$File "$SRCDIR\thirdparty\minhook\minhook-1.3.4\src\hook.c"
+			{
+				$Configuration
+				{
+					$Compiler
+					{
+						$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+						$CompileAs						"Compile as C Code (/TC)"
+						$TreatWarningsAsErrors			"No"
+					}
+				}
+			}
+			$File "$SRCDIR\thirdparty\minhook\minhook-1.3.4\src\trampoline.c"
+			{
+				$Configuration
+				{
+					$Compiler
+					{
+						$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+						$CompileAs						"Compile as C Code (/TC)"
+						$TreatWarningsAsErrors			"No"
+					}
+				}
+			}
+			$File "$SRCDIR\thirdparty\minhook\minhook-1.3.4\src\hde\hde64.c" [$WIN64]
+			{
+				$Configuration
+				{
+					$Compiler
+					{
+						$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+						$CompileAs						"Compile as C Code (/TC)"
+						$TreatWarningsAsErrors			"No"
+					}
+				}
+			}
+			$File "$SRCDIR\thirdparty\minhook\minhook-1.3.4\src\hde\hde32.c" [$WIN32]
+			{
+				$Configuration
+				{
+					$Compiler
+					{
+						$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+						$CompileAs						"Compile as C Code (/TC)"
+						$TreatWarningsAsErrors			"No"
+					}
+				}
+			}
+		}
+	}
+}

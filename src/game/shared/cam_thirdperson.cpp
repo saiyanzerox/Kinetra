@@ -18,9 +18,6 @@ static Vector CAM_HULL_MAX( CAM_HULL_OFFSET, CAM_HULL_OFFSET, CAM_HULL_OFFSET);
 
 #include "input.h"
 
-
-extern const ConVar *sv_cheats;
-
 void CAM_ToThirdPerson(void);
 void CAM_ToFirstPerson(void);
 
@@ -73,13 +70,9 @@ void CThirdPersonManager::Update( void )
 {
 
 #ifdef CLIENT_DLL
-	if ( !sv_cheats )
-	{
-		sv_cheats = cvar->FindVar( "sv_cheats" );
-	}
 
 	// If cheats have been disabled, pull us back out of third-person view.
-	if ( sv_cheats && !sv_cheats->GetBool() && GameRules() && GameRules()->AllowThirdPersonCamera() == false )
+	if ( GameRules() && GameRules()->AllowThirdPersonCamera() == false )
 	{
 		if ( (bool)input->CAM_IsThirdPerson() == true )
 		{

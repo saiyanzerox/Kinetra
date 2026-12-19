@@ -10,12 +10,13 @@ $Macro GAMENAME 	"kinetra" [$SOURCESDK]
 
 $Include "$SRCDIR\game\server\server_base.vpc"
 $Include "$SRCDIR\game\server\nav_mesh.vpc"
+$Include "$SRCDIR\game\luajit_include.vpc"
 
 $Configuration
 {
 	$Compiler
 	{
-		$AdditionalIncludeDirectories	"$BASE;$SRCDIR\game\shared\hl2,.\hl2,.\hl2mp,$SRCDIR\game\shared\hl2mp"
+		$AdditionalIncludeDirectories	"$BASE;$SRCDIR\game\shared\hl2,.\hl2,.\hl2mp,$SRCDIR\game\shared\hl2mp,$SRCDIR\game\shared\kinetra,.\kinetra"
 		$PreprocessorDefinitions		"$BASE;HL2MP;HL2_DLL;NEXT_BOT"
 	}
 }
@@ -60,6 +61,16 @@ $Project "Server (Kinetra)"
 		$File	"trigger_area_capture.h"
 		$File   "$SRCDIR\game\shared\teamplay_round_timer.cpp"
 		$File   "$SRCDIR\game\shared\teamplay_round_timer.h"
+
+		$Folder	"Kinetra"
+		{
+			$File	"$SRCDIR\game\shared\kinetra\kinetra_lua.cpp"
+			$File	"$SRCDIR\game\shared\kinetra\kinetra_lua.h"
+			$File	"$SRCDIR\game\shared\kinetra\kinetra_mod_manager.cpp"
+			$File	"$SRCDIR\game\shared\kinetra\kinetra_mod_manager.h"
+			$File	"kinetra\kinetra_lua_server.cpp"
+			$File	"kinetra\kinetra_lua_server.h"
+		}
 
 		$Folder "NextBot"
 		{

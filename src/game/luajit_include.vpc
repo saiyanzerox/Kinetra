@@ -1,0 +1,32 @@
+//-----------------------------------------------------------------------------
+//	luajit_include.vpc
+//
+//	Shared LuaJIT include, link, and runtime DLL copy configuration.
+//-----------------------------------------------------------------------------
+
+$MacroRequired "SRCDIR"
+$MacroRequired "OUTBINDIR"
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories	"$BASE;$SRCDIR\thirdparty\luajit\include"
+	}
+
+	$PostBuildEvent [!$ANALYZE && $WIN64]
+	{
+		$CommandLine					"$BASE" "\n" \
+										"if exist $QUOTE$SRCDIR\thirdparty\luajit\bin\win64\lua51.dll$QUOTE copy /y $QUOTE$SRCDIR\thirdparty\luajit\bin\win64\lua51.dll$QUOTE $QUOTE$OUTBINDIR\lua51.dll$QUOTE" "\n" \
+										"if ERRORLEVEL 1 goto BuildEventFailed" "\n" \
+										"if exist $QUOTE$SRCDIR\thirdparty\luajit\bin\win64\lua51.pdb$QUOTE copy /y $QUOTE$SRCDIR\thirdparty\luajit\bin\win64\lua51.pdb$QUOTE $QUOTE$OUTBINDIR\lua51.pdb$QUOTE"
+	}
+}
+
+$Project
+{
+	$Folder "Link Libraries"
+	{
+		$File "$SRCDIR\thirdparty\luajit\lib\win64\lua51.lib" [$WIN64]
+	}
+}

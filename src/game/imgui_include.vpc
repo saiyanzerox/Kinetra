@@ -1,0 +1,114 @@
+//-----------------------------------------------------------------------------
+//	imgui_include.vpc
+//
+//	Dear ImGui include, source, and DirectX 9 / Win32 backend configuration.
+//-----------------------------------------------------------------------------
+
+$MacroRequired "SRCDIR"
+
+$Configuration
+{
+	$Compiler
+	{
+		$AdditionalIncludeDirectories	"$BASE;$SRCDIR\thirdparty\imgui\imgui-1.91.8;$SRCDIR\thirdparty\imgui\imgui-1.91.8\backends"
+	}
+
+	$Linker
+	{
+		$AdditionalDependencies			"$BASE d3d9.lib" [$WINDOWS]
+	}
+}
+
+$Project
+{
+	$Folder "Source Files"
+	{
+		$Folder "ThirdParty_ImGui"
+		{
+			$File "$SRCDIR\thirdparty\imgui\imgui-1.91.8\imconfig.h"
+			$File "$SRCDIR\thirdparty\imgui\imgui-1.91.8\imgui.h"
+			$File "$SRCDIR\thirdparty\imgui\imgui-1.91.8\imgui_internal.h"
+			$File "$SRCDIR\thirdparty\imgui\imgui-1.91.8\backends\imgui_impl_dx9.h"
+			$File "$SRCDIR\thirdparty\imgui\imgui-1.91.8\backends\imgui_impl_win32.h"
+
+			$File "$SRCDIR\thirdparty\imgui\imgui-1.91.8\imgui.cpp"
+			{
+				$Configuration
+				{
+					$Compiler
+					{
+						$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+						$TreatWarningsAsErrors			"No"
+						$AdditionalOptions				"$BASE /Ustrncpy"
+					}
+				}
+			}
+			$File "$SRCDIR\thirdparty\imgui\imgui-1.91.8\imgui_demo.cpp"
+			{
+				$Configuration
+				{
+					$Compiler
+					{
+						$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+						$TreatWarningsAsErrors			"No"
+					}
+				}
+			}
+			$File "$SRCDIR\thirdparty\imgui\imgui-1.91.8\imgui_draw.cpp"
+			{
+				$Configuration
+				{
+					$Compiler
+					{
+						$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+						$TreatWarningsAsErrors			"No"
+					}
+				}
+			}
+			$File "$SRCDIR\thirdparty\imgui\imgui-1.91.8\imgui_tables.cpp"
+			{
+				$Configuration
+				{
+					$Compiler
+					{
+						$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+						$TreatWarningsAsErrors			"No"
+					}
+				}
+			}
+			$File "$SRCDIR\thirdparty\imgui\imgui-1.91.8\imgui_widgets.cpp"
+			{
+				$Configuration
+				{
+					$Compiler
+					{
+						$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+						$TreatWarningsAsErrors			"No"
+					}
+				}
+			}
+			$File "$SRCDIR\thirdparty\imgui\imgui-1.91.8\backends\imgui_impl_dx9.cpp"
+			{
+				$Configuration
+				{
+					$Compiler
+					{
+						$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+						$TreatWarningsAsErrors			"No"
+					}
+				}
+			}
+			$File "$SRCDIR\thirdparty\imgui\imgui-1.91.8\backends\imgui_impl_win32.cpp"
+			{
+				$Configuration
+				{
+					$Compiler
+					{
+						$Create/UsePrecompiledHeader	"Not Using Precompiled Headers"
+						$TreatWarningsAsErrors			"No"
+					}
+				}
+			}
+		}
+	}
+}

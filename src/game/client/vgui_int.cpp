@@ -11,6 +11,7 @@
 #include "vguicenterprint.h"
 #include "iloadingdisc.h"
 #include "ifpspanel.h"
+#include "kinetra/kinetra_mod_status_panel.h"
 #include "imessagechars.h"
 #include "inetgraphpanel.h"
 #include "idebugoverlaypanel.h"
@@ -127,6 +128,7 @@ static void VGui_VideoMode_AdjustForModeChange( void )
 	iopanel->Destroy();
 #endif
 	fps->Destroy();
+	kinetramodstatus->Destroy();
 	messagechars->Destroy();
 	loadingdisc->Destroy();
 
@@ -142,6 +144,7 @@ static void VGui_VideoMode_AdjustForModeChange( void )
 
 	// Debugging or related tool
 	fps->Create( toolParent );
+	kinetramodstatus->Create( toolParent );
 #if defined( TRACK_BLOCKING_IO )
 	iopanel->Create( gameDLLPanel );
 #endif
@@ -207,6 +210,7 @@ void VGui_CreateGlobalPanels( void )
 
 	// Debugging or related tool
 	fps->Create( toolParent );
+	kinetramodstatus->Create( toolParent );
 #if defined( TRACK_BLOCKING_IO )
 	iopanel->Create( gameDLLPanel );
 #endif
@@ -236,6 +240,7 @@ void VGui_Shutdown()
 	iopanel->Destroy();
 #endif
 	fps->Destroy();
+	kinetramodstatus->Destroy();
 
 	messagechars->Destroy();
 	loadingdisc->Destroy();
